@@ -1,4 +1,4 @@
-# Quick start for making games
+# Quick start for game dev environment
 
 This guide assumes you want to use VS Code on Windows 11 with WSL2, and that your WSL2 installation supports X11.
 
@@ -33,9 +33,26 @@ Now, inside the container, create your game dev workspace:
 
 ```
 python -m gqc init-dir game-workspace
-cd game-workspace
+```
+
+## Check that it opens properly in VS Code
+
+Quit the container and 
 
 ```
+exit # Quit the container
+code $HOME/gamequeer # Or whatever path you chose
+```
+
+In the bottom right, you should see a popup:
+
+![image](https://github.com/user-attachments/assets/5b11f287-b4fa-4cf9-b25d-9cb71e45ebf3)
+
+Click "Reopen in Container".
+
+# Create a simple game
+
+
 
 # Troubleshooting
 
