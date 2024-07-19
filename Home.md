@@ -39,7 +39,7 @@ python -m gqc init-dir game-workspace
 
 ## Check that it opens properly in VS Code
 
-Quit the container and 
+Quit the container and open the project in VS Code.
 
 ```
 exit # Quit the container
@@ -52,9 +52,46 @@ In the bottom right, you should see a popup:
 
 Click "Reopen in Container".
 
-# Create a simple game
+## Build and run an example game
 
+In the root project directory, you'll find an `examples` directory, which contains some sample games and assets. We'll look at the sample game called `tutorial_1.gq`, located at `examples/games/tutorial_1.gq`
 
+Let's try compiling that game. You can either use the Terminal in VS Code, or your own terminal emulator. Regardless, make sure you're inside the dev container. This will happen automatically after running "Reopen in Container" in VS Code. You can also run `make builder-run` from the root of the gamequeer repository to open a command line in the dev container.
+
+```
+# (inside the container)
+cd /workspaces/gamequeer/examples
+
+# Run EITHER this make command:
+make build/tutorial_1/tutorial_1.gqgame
+
+# OR this python command (which is what make would run):
+python -m gqc compile games/tutorial_1.gq
+```
+
+After the game is compiled, notice that it has placed some intermediate artifacts in the `examples/build` directory. `examples/build/assets` includes some cached intermediate forms of the animations. `examples/build/tutorial_1` contains two files: `map.txt`, which shows a detailed overview of the generated memory layout; and `tutorial_1.gqgame`, which is the binary image of the compiled game.
+
+Now, let's try running the game!
+
+```
+gamequeer build/tutorial_1/tutorial_1.gqgame
+```
+
+This should result in a tiny 128x128 window popping up and showing some black and white animations!
+
+![image](https://github.com/user-attachments/assets/7b5e2afb-370a-438b-854c-edcca510fde4)
+
+Use your keyboard to send emulated input!
+
+* Keyboard `L`: A button
+* Keyboard `K`: B button
+* Keyboard `A`: Rotate the d-dial left (counterclockwise) one click
+* Keyboard `D`: Rotate the d-dial right (clockwise) one click
+* Keyboard `S`: Click the d-dial like a button
+
+In this particular game, you have 10 seconds to press the "A" button (`L` on the keyboard) as many times as you want. Each time you hit A, you get a point, and a black and white LED lighting cue plays on the edges of the screen.
+
+After 10 seconds, a timer fires and transitions the game to a new stage, which shows a menu. Choose the menu option with left/right, and use the A button to select. If you select `Yes`, the game will restart. If you select `No`, it will stay in the heart animation game over screen.
 
 # Troubleshooting
 
