@@ -7,7 +7,7 @@ This guide assumes you want to use VS Code on Windows 11 with WSL2, and that you
 * Install WSL2: `wsl --install`
 * Install Ubuntu (or your distro of choice): `wsl --install Ubuntu`
 * Install Docker with the WSL2 backend following the instructions at https://docs.docker.com/desktop/wsl/
-* Install other package dependencies in WSL2: `sudo apt install ffmpeg make`
+* Install other package dependencies in WSL2: `sudo apt install ffmpeg make git`
 
 ## Clone the gamequeer repository
 
