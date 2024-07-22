@@ -31,6 +31,9 @@ To set up a new GameQueer game project, run the following command:
 
 This will create a new directory at ``/path/to/your/workspace`` with the following structure:
 
+GameQueer workspace structure
+-----------------------------
+
 .. code-block:: bash
 
     /path/to/your/workspace
@@ -60,7 +63,11 @@ The workspace directory is intended to be a git repository (or a subdirectory of
 The Makefile provided can be used to build your games. It shouldn't need to change regularly,
 even when you add new games to the workspace. The ``Makefile.local`` file is a generated file
 that contains the paths to the assets and games directories, and should not be edited by hand.
-Whenever you add a new game source file in the ``games`` directory, you should update the
+
+Building your workspace
+-----------------------
+
+Whenever you add a new game source file in the ``games`` directory, you can update the
 ``Makefile.local`` file by running the following command:
 
 .. code-block:: bash
