@@ -1,0 +1,85 @@
+Developing a game: GameQueer workspaces
+=======================================
+
+Dependencies
+------------
+
+The following commands should be run inside the container, either in a terminal embedded in VS
+Code, invoked with ``make builder-run``, or your own solution to run it.
+
+If you elect not to use the container, then you must have the ``gqc`` module installed in your 
+Python environment. It must be invokable with the ``python -m gqc`` command. If a different 
+command is required to invoke gqc, you must set the ``GQC_CMD`` environment variable to that 
+command.
+
+GameQueer workspaces
+--------------------
+
+A GameQueer workspace is a directory that contains all the assets and game source code required
+to build one or more GameQueer games. If your goal is to build multiple completely standalone
+games, you may want to set up multiple workspaces. However, the advantage of a single workspace
+is that you can share assets between games.
+
+To set up a new GameQueer game project, run the following command:
+
+.. code-block:: bash
+
+    python -m gqc init-dir /path/to/your/workspace
+
+This will create a new directory at ``/path/to/your/workspace`` with the following structure:
+
+.. code-block:: bash
+
+    /path/to/your/workspace
+    ├── assets/
+    │   ├── animations
+    │   └── lightcues
+    ├── build/
+    │   └── assets
+    │       ├── animations
+    │       └── lightcues
+    ├── games/
+    ├── .gitignore
+    ├── Makefile
+    └── Makefile.local
+
+The ``assets`` directory is where you'll put all your game assets. The ``assets/animations`` 
+directory is where you'll put all your animation files, which can be in any format that 
+ffmpeg can read. The ``assets/lightcues`` directory is where you'll put all your LED lighting 
+cue files. The ``games`` directory is where you'll put all your game source code. The ``build/``
+directory is used for build artifacts, including both intermediary files and the final game
+image. It's set to be ignored by the .gitignore file, and it can be cleaned up at any time
+to remove the build artifacts.
+
+The workspace directory is intended to be a git repository (or a subdirectory of one), so a
+``.gitignore`` file is provided to ignore the ``build`` directory and other generated files.
+
+The Makefile provided can be used to build your games. It shouldn't need to change regularly,
+even when you add new games to the workspace. The ``Makefile.local`` file is a generated file
+that contains the paths to the assets and games directories, and should not be edited by hand.
+Whenever you add a new game source file in the ``games`` directory, you should update the
+``Makefile.local`` file by running the following command:
+
+.. code-block:: bash
+
+    make Makefile.local
+
+This will update the ``Makefile.local`` file with paths to your game source files, and is
+equivalent to running the command ``python -m gqc update-makefile-local .`` from the workspace
+directory. This will generate new make targets for all your games, and also update the
+``build`` directory structure based on the layout of your ``games`` and ``assets`` directories.
+
+After you have run ``make Makefile.local``, you can build your game using ``make``. For example,
+if your game source file is ``games/test.gq``, you can build it with the following command:
+
+.. code-block:: bash
+
+    make build/test.gqgame
+
+This will build the game and place the resulting game image in the ``build`` directory.
+
+Alternatively, you can build all the games in the workspace with the following command:
+
+.. code-block:: bash
+
+    make all
