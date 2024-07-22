@@ -1,0 +1,63 @@
+Light cues refer to the animations of the LEDs on either side of the OLED display. The display
+has five vertically-oriented RGB LEDs on either side, shining generally outwards. The LEDs on
+each side are electrically paired; for example, whatever is displayed on the top LED on one side
+is also displayed on the top LED on the other side.
+
+Light cue files use the ``.gqcue`` extension and are placed in the ``assets/lighting`` directory of
+your workspace. The file hierarchy works the same as for animations: if a game refers to
+``foo.gqcue``, it will look for that file at ``assets/lighting/foo.gqcue``.
+
+Lighting cue files have two sections: the color definition section, and the frame definition
+section. The color definition section is optional, and allows you to define custom colors by
+hex code and assign them a name. The frame definition section is required, and describes the
+frame by frame changes to the LEDs.
+
+We'll start by describing the frame definition section, and then follow up with a description
+of the color definition section. Often, you won't need a color definition section at all.
+A frame definition section is just a sequence of frame definitions. There's no symbol needed
+to enclose or delimit the frame definitions; they're just listed one after the other.
+
+Here's an example of a frame definition:
+
+.. code-block:: text
+
+    frame {
+        duration = 100;
+        transition := "smooth";
+        colors {
+            red,
+            orange,
+            yellow,
+            green,
+            blue
+        }
+    }
+
+The ``duration`` field is required. It specifies the duration of the frame in system ticks,
+which are 10ms each. So a duration of 100 is 1 second. The ``transition`` field is optional,
+and specifies how this frame transitions to the next. Valid values are either ``"smooth"``
+or ``"none"``, which is also the default if no transition type is specified. A smooth
+transition gradually fades from this frame to the next over its entire duration. 
+Specifying ``"none"`` means this frame will hold steady for its duration, then abruptly change
+to the next frame once it's complete.
+
+The ``colors`` field is required, and specifies the colors of the LEDs for this frame. There
+must be exactly 5 comma-separated colors, enclosed in curly braces. All named colors
+included in the Python ``webcolors`` package are supported here, but we recommend that
+you stick with CSS color names.
+
+The color definition section allows you to define new colors by name, or overwrite the
+built-in colors. Here's an example of a color definition section:
+
+.. code-block:: text
+
+    colors {
+        my_red := "red";
+        orange := "#ff2010";
+    }
+
+Color definitions support both overwriting the built-in colors and defining new colors.
+You may use CSS color names to define your custom colors, but this isn't generally very
+useful because you can also use the CSS color names directly in your frame definitions.
+Most of the power of this feature comes from defining custom colors by hex code, which
+are double-quoted strings that start with a hash mark, much like web hex colors.
