@@ -21,8 +21,8 @@ for `int` types, and they start with `GQS` for `str` types.
   but please don't write to it unless you have a very specific and interesting reason to do so.
 * `GQI_BGANIM_X`, `GQI_BGANIM_Y`, `GQI_FGANIM1_X`, `GQI_FGANIM1Y`, `GQI_FGANIM2_X`, `GQI_FGANIM2_Y` - The positions
   of the background animation and two available foreground animations, respectively. X is the horizontal distance from
-  the left of the screen, and Y is the horizontal distance from the top of the screen. All values are reset to 0 during
-  a stage transition.
+  the left of the screen, and Y is the horizontal distance from the top of the screen. All animation position values are 
+  reset to 0 during stage transitions.
 
 
 ### `GQI_GAME_COLOR` values
