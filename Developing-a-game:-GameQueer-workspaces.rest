@@ -20,6 +20,9 @@ to build one or more GameQueer games. If your goal is to build multiple complete
 games, you may want to set up multiple workspaces. However, the advantage of a single workspace
 is that you can share assets between games.
 
+Setting up a workspace
+----------------------
+
 To set up a new GameQueer game project, run the following command:
 
 .. code-block:: bash
