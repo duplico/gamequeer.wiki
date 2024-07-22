@@ -1,5 +1,3 @@
-# Assets
-
 In GameQueer, **assets** are pre-defined game components that may be referenced from anywhere
 in the game logic. There are three types:
 * Animations (visual sequences displayed on the OLED display)
