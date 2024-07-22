@@ -1,0 +1,18 @@
+Developing a game
+=================
+
+Introduction
+------------
+
+GameQueer games are written in a custom language designed around the constraints of the 2024
+Queercon badge. It's a simple declarative language with a small number of imperative features,
+designed around setting up transitions between animations and lighting cues based on events.
+
+GameQueer games are written in a development environment with a specific directory structure,
+which the gqc toolchain can set up and manage for you. This is how it knows where to find your
+game code and assets, to produce the final game image that can be flashed to a cartridge or run
+in the emulator.
+
+Simply put, a GameQueer game is made up of a ``.gq`` file, and a set of assets. The assets include
+animations to be displayed on the OLED (which may be in any format that ffmpeg can read), and
+LED lighting cues, which are simple text files that describe the colors and patterns of the LEDs.
