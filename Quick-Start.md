@@ -46,11 +46,18 @@ exit # Quit the container
 code $HOME/gamequeer # Or whatever path you chose
 ```
 
-In the bottom right, you should see a popup:
+You may need to install the "Dev Containers" extension, from Microsoft. Do that first.
+That may be auto-suggested.
+
+Then, in the bottom right, you may see a popup:
 
 ![image](https://github.com/user-attachments/assets/5b11f287-b4fa-4cf9-b25d-9cb71e45ebf3)
 
 Click "Reopen in Container".
+
+If that doesn't appear, press CTRL+SHIFT+P (or your platform's equivalent to open the
+command palette) and enter `>Dev Containers: Reopen in Container` (note: the `>` will
+likely be pre-populated).
 
 ## Build and run an example game
 
