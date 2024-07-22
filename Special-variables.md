@@ -19,9 +19,10 @@ for `int` types, and they start with `GQS` for `str` types.
   will trigger **undefined** behavior. Don't do it.
 * `GQI_GAME_COLOR` - The integer color value of the cartridge (see explanation below). It's writable,
   but please don't write to it unless you have a very specific and interesting reason to do so.
-* `GQI_BGANIM_X` - x position (from left) of background animation
-* `GQI_BGANIM_Y` - y position (from top) of background animation
-* `GQI_FGANIM1_X`, `GQI_FGANIM1Y`, `GQI_FGANIM2_X`, `GQI_FGANIM2_Y` - x and y positions of the two available foreground animations
+* `GQI_BGANIM_X`, `GQI_BGANIM_Y`, `GQI_FGANIM1_X`, `GQI_FGANIM1Y`, `GQI_FGANIM2_X`, `GQI_FGANIM2_Y` - The positions
+  of the background animation and two available foreground animations, respectively. X is the horizontal distance from
+  the left of the screen, and Y is the horizontal distance from the top of the screen. All values are reset to 0 during
+  a stage transition.
 
 
 ### `GQI_GAME_COLOR` values
