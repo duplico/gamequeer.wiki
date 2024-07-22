@@ -26,3 +26,27 @@ and volatile variables, including their initialization tables.
 
 Also included is an emulator for the GameQueer console, which can be used to test games on a
 computer without needing to have a physical badge.
+
+Components and design
+=====================
+
+The GameQueer toolchain is comprised of three main components: the compiler, the emulator, and
+a VSCode extension for GameQueer code. The compiler is written largely in Python, and the 
+emulator is written in C, sharing code with the badge firmware.
+
+A Dockerfile is provided to build the entire toolchain. Once it's built, it can either be run
+from inside the Docker container, or the built artifacts can be run from the host system.
+
+The toolchain was developed on a combination of Ubuntu 20.04 in WSL2 on Windows 11 (AMD64), 
+Debian Bookworm on a ChromeBook (ARM64), and Debian Bookworm in the included Docker container,
+running on both platforms. It should run on most Linux systems, including in WSL2, and likely
+on macOS as well. The compiler should run natively on Windows without WSL2, though that's not
+well tested, but the emulator will not, as it specifically requires X11 to work. I have no idea
+how it will function in Wayland, as I haven't tested that.
+
+In a fun twist, each of the subprojects has its own build system: Python setuptools for the
+compiler, CMake for the emulator, and npm/Yeoman for the VSCode extension. I've provided a
+Makefile in the root of the repository to build the Docker container and use it to invoke
+all the subproject build systems, so you shouldn't need to interact with them directly.
+
+Everything is designed to work with VSCode and, to a lesser extent, Theia.
