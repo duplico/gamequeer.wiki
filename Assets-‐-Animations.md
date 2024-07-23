@@ -47,6 +47,6 @@ Animations take the following parameters, all optional:
   * `burkes`
   * `atkinson`
   * `none` (default)
-* `frame_rate` (`int`) - Only allowed for multi-frame video sources. The frame rate to use for the generated animation. It should be a factor of 100, or else it will be rounded to the nearest factor of 100. Default is `25`.
+* `frame_rate` (`int`) - The frame rate to use for the generated animation. It should be a factor of 100, or else it will be rounded to the nearest factor of 100. Default is `25`. Ignored for single-frame animations.
 * `w` and `h` (`int`) - Width and height of the generated animation. If you include one, it's recommended (but not required) to use both.
-* `duration` (`int`) - Only allowed for single-frame image sources. The duration, in 10ms system ticks, to display the image before the animation "ends." Defaults to 100 (1 second).
+* `duration` (`int`) - Only allowed for single-frame image sources. The duration, in 10ms system ticks, to display the image before the animation "ends." Defaults to 100 (1 second). Ignored for video animations.
