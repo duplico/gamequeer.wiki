@@ -38,14 +38,14 @@ animations {
 
 Animations take the following parameters, all optional:
 
-* `dithering` (`str`) - The dithering algorithm to use. Defaults to `"none"`. Allowed algorithms are:
-  * `bayer`
-  * `heckbert`
+* `dithering` (`str`) - The dithering algorithm to use. Defaults to `"none"`. Note that if the input file is a static image, the only permitted algorithms are `none` and `floyd_steinberg`. The complete list of supported algorithms for video animations is:
+  * `bayer` (unsupported for single-frame animations)
+  * `heckbert` (unsupported for single-frame animations)
   * `floyd_steinberg`
-  * `sierra2`
-  * `sierra2_4a`
-  * `burkes`
-  * `atkinson`
+  * `sierra2` (unsupported for single-frame animations)
+  * `sierra2_4a` (unsupported for single-frame animations)
+  * `burkes` (unsupported for single-frame animations)
+  * `atkinson` (unsupported for single-frame animations)
   * `none` (default)
 * `frame_rate` (`int`) - The frame rate to use for the generated animation. It should be a factor of 100, or else it will be rounded to the nearest factor of 100. Default is `25`. Ignored for single-frame animations.
 * `w` and `h` (`int`) - Width and height of the generated animation. If you include one, it's recommended (but not required) to use both.
