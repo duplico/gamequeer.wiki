@@ -171,6 +171,9 @@ Inside an event, the following commands are available:
 ``play bganim``
     Play a new background animation by name; for exmaple, ``play bganim pop``
 
+``play fganim(n)`` / ``play fgmask(n)``
+    Play a foreground animation, or set the foreground animation mask, in one of two available slots, numbered 1 and 2.
+
 ``gostage``
     Go to a different stage; for example, ``gostage end``
 
