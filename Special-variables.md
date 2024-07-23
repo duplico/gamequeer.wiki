@@ -23,6 +23,7 @@ for `int` types, and they start with `GQS` for `str` types.
   of the background animation and two available foreground animations, respectively. X is the horizontal distance from
   the left of the screen, and Y is the horizontal distance from the top of the screen. All animation position values are 
   reset to 0 during stage transitions.
+* `GQI_LABEL1_X`, `GQI_LABEL1_Y`, ... `GQI_LABEL4_X`, `GQI_LABEL4_Y` - The positions of the corresponding labels, if set. Reset to 0 during stage transitions.
 
 
 ### `GQI_GAME_COLOR` values
@@ -46,3 +47,4 @@ for `int` types, and they start with `GQS` for `str` types.
 
 * `GQS_GAME_NAME` - name of the current game (defined in the game definition block)
 * `GQS_PLAYER_HANDLE` - the player-supplied name/handle of the badge holder
+* `GQS_LABEL1`, `GQS_LABEL2`, `GQS_LABEL3`, `GQS_LABEL4` - When these special variables hold non-empty string values, a label containing that string is drawn at the coordinates set by the corresponding (`GQI_LABELn_X`, `GQI_LABELxY`) values. Cleared during stage transitions.
