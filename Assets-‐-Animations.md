@@ -10,6 +10,11 @@ you create `assets/animations/test.mp4`, you can import it in a game source file
 `subdir/test.mp4`. Multiple games (and, in fact, multiple animations within a single game)
 can reference the same animation file.
 
+There are two options for source files. If the file has the extension `.bmp`, `.jpg`, or
+`.png`, then it will be treated as a single image displayed for a customizable duration.
+Otherwise, the file is assumed to be a video animation, and it will be sent to ffmpeg. If
+ffmpeg cannot process the file, there will be an error.
+
 The asset section for animations looks like this:
 
 ```
