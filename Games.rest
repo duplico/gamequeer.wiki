@@ -128,8 +128,8 @@ button is pressed. The ``timer`` event is called when a timer expires. The ``bgd
 is called when the background animation has completed. The ``menu`` event is called when
 a menu selection is made.
 
-Event commands
-^^^^^^^^^^^^^^
+Events
+^^^^^^
 
 The event handlers are where the game logic is implemented. They are comprised of a series
 of commands that are executed in sequence.
@@ -163,6 +163,9 @@ The following event types are allowed:
 ``menu``
     Called when a menu selection is made
 
+Commands
+^^^^^^^^
+
 Inside an event, the following commands are available:
 
 ``cue``
@@ -187,6 +190,9 @@ Inside an event, the following commands are available:
     it is intended to indicate that the player with that ID has either played the game, completed the game, or cleared
     some other threshold. Allowed values are from 0 to 319, inclusive. Values outside of that range will be silently
     ignored. For example, ``badge_set 100`` will mark player number 100 as badged.
+
+Operators
+^^^^^^^^^
 
 The following operators are available:
 
