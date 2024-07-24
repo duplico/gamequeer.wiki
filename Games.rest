@@ -196,12 +196,17 @@ Operators
 
 The following operators are available:
 
-Special function operator:
+Special function operators:
 
 ``badge_get(<id>)``
     A special unary operator that returns whether the game player (e.g. console) with the supplied integer expression
     parameter is badged or not (See ``badge_set`` and ``badge_clear`` above). For example, ``seen = badge_get(100);``
     will set the integer variable `seen` to 1 if player 100 has been badged, and 0 if it has not.
+
+``str(<int_expr>)``
+    Cast an int expression to a str. Currently, this is *not* allowed in a complex expression. The only permitted use
+    of this typecast is as the only expression on the right side of a `:=` str assignment statement. This may change
+    later. Note that the int expression may be arbitrarily complex; it just can't be mixed with string concatenation.
 
 Unary operators (one operand, right-associative):
 
@@ -224,7 +229,7 @@ Binary operators (two operands):
     of the expression on the right hand side.
 
 ``+``
-    Numeric addition. The left and right hand sides are added together.
+    Numeric addition, or string concatenation. The left and right hand sides are added together. Mixing types is not allowed.
 
 ``-``
     Numeric subtraction. The right hand side is subtracted from the left hand side.
