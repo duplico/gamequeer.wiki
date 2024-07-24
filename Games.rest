@@ -189,7 +189,7 @@ Inside an event, the following commands are available:
     or "not badged." The specific definition and purpose of badging a player may vary from game to game, but generally 
     it is intended to indicate that the player with that ID has either played the game, completed the game, or cleared
     some other threshold. Allowed values are from 0 to 319, inclusive. Values outside of that range will be silently
-    ignored. For example, ``badge_set 100`` will mark player number 100 as badged.
+    ignored. For example, ``badge_set 100;`` will mark player number 100 as badged.
 
 Operators
 ^^^^^^^^^
