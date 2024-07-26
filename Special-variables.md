@@ -24,6 +24,7 @@ for `int` types, and they start with `GQS` for `str` types.
   the left of the screen, and Y is the horizontal distance from the top of the screen. All animation position values are 
   reset to 0 during stage transitions.
 * `GQI_LABEL1_X`, `GQI_LABEL1_Y`, ... `GQI_LABEL4_X`, `GQI_LABEL4_Y` - The positions of the corresponding labels, if set. Reset to 0 during stage transitions.
+* `GQI_LABEL_FLAGS` - A bitfield of configuration options for the labels. The least significant byte is for label 1 and the most significant byte is for label 4.
 
 
 ### `GQI_GAME_COLOR` values
