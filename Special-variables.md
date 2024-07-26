@@ -24,8 +24,7 @@ for `int` types, and they start with `GQS` for `str` types.
   the left of the screen, and Y is the horizontal distance from the top of the screen. All animation position values are 
   reset to 0 during stage transitions.
 * `GQI_LABEL1_X`, `GQI_LABEL1_Y`, ... `GQI_LABEL4_X`, `GQI_LABEL4_Y` - The positions of the corresponding labels, if set. Reset to 0 during stage transitions.
-* `GQI_LABEL_FLAGS` - A bitfield of configuration options for the labels. The least significant byte is for label 1 and the most significant byte is for label 4.
-
+* `GQI_LABEL_FLAGS` - A bitfield of configuration options for the labels. The least significant byte is for label 1 and the most significant byte is for label 4. Reset to 0 on stage transitions.
 
 ### `GQI_GAME_COLOR` values
 
@@ -43,6 +42,19 @@ for `int` types, and they start with `GQS` for `str` types.
 * 11 - brown
 * 12 - dark gray
 * 13 - gray
+
+## `GQI_LABEL_FLAGS` bit values
+
+* `BIT0` (`1`) - Text color (1 = white, 0 = black)
+* `BIT1` (`2`) - Opacity (1 = opaque, 0 = transparent)
+* `BIT2`-`BIT7` - Reserved
+
+So, to set label 2 to white text with transparent background, you would run:
+
+```
+GQI_LABEL_FLAGS = GQI_LABEL_FLAGS & ~(255 << 8); // Clear the flags for label 2
+GQI_LABEL_FLAGS = GQI_LABEL_FLAGS | (1 << 8); // Set BIT0 in the LABEL2 byte to 1
+```
 
 ## Special `str` variables
 
