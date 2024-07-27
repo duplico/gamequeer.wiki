@@ -14,6 +14,7 @@ for `int` types, and they start with `GQS` for `str` types.
 ## Special `int` variables:
 
 * `GQI_GAME_ID` (**read-only**) - the numeric ID of the game
+* `GQI_PLAYER_ID` (**read-only**) - the numeric ID of the player/badge
 * `GQI_MENU_ACTIVE` - `1` if a menu is open, `0` if no menu is open. Setting it to `0` will close
   a menu that's already open, without triggering the menu event; however, changing it from `0` to `1` 
   will trigger **undefined** behavior. Don't do it.
