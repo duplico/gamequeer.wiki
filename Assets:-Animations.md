@@ -44,8 +44,6 @@ Animations take the following parameters, all optional:
   * `floyd_steinberg`
   * `sierra2` (unsupported for single-frame animations)
   * `sierra2_4a` (unsupported for single-frame animations)
-  * `burkes` (unsupported for single-frame animations)
-  * `atkinson` (unsupported for single-frame animations)
   * `none` (default)
 * `frame_rate` (`int`) - The frame rate to use for the generated animation. It should be a factor of 100, or else it will be rounded to the nearest factor of 100. Default is `25`. Ignored for single-frame animations.
 * `w` and `h` (`int`) - Width and height of the generated animation. If you include one, it's recommended (but not required) to use both.
