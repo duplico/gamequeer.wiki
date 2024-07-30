@@ -117,9 +117,10 @@ the game definition. Each stage is defined in a ``stage`` block.
 
 Each stage has some optional configuration declarations. A ``bganim`` declaration specifies
 the background animation to display on the OLED. A ``bgcue`` declaration specifies the
-looping background lighting cue to display on the LEDs. And, the ``menu`` declaration
+looping background lighting cue to display on the LEDs. The ``menu`` declaration
 specifies the menu to display when the stage is entered. The menu will be displayed on top
-of the OLED animations.
+of the OLED animations. Alternatively, the ``textmenu`` declaration indicates the stage will
+accept string input - this is mutually exclusive with a multiple-choice ``menu``.
 
 Aside from the configuration declarations, stages are comprised of event handlers. The
 event handlers are called in response to various events that occur during the game. The
