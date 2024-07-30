@@ -62,3 +62,4 @@ GQI_LABEL_FLAGS = GQI_LABEL_FLAGS | (1 << 8); // Set BIT0 in the LABEL2 byte to 
 * `GQS_GAME_NAME` - name of the current game (defined in the game definition block)
 * `GQS_PLAYER_HANDLE` - the player-supplied name/handle of the badge holder
 * `GQS_LABEL1`, `GQS_LABEL2`, `GQS_LABEL3`, `GQS_LABEL4` - When these special variables hold non-empty string values, a label containing that string is drawn at the coordinates set by the corresponding (`GQI_LABELn_X`, `GQI_LABELxY`) values. Cleared during stage transitions.
+* `GQS_TEXTMENU_RESULT` - The result of the most recent text entry by the player, available in a `menu` event invoked by a `textmenu`.
