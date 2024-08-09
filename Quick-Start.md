@@ -78,7 +78,7 @@ python -m gqc compile games/tutorial_1.gq
 
 After the game is compiled, notice that it has placed some intermediate artifacts in the `examples/build` directory. `examples/build/assets` includes some cached intermediate forms of the animations. `examples/build/tutorial_1` contains two files: `map.txt`, which shows a detailed overview of the generated memory layout; and `tutorial_1.gqgame`, which is the binary image of the compiled game.
 
-Now, let's try running the game!
+Now, let's try running the game! NOTE: Running the container via the `make builder-run` command has a higher likelihood of the graphics display working. You may need to adjust your X permissions, for example by running `xhost +` on your host Linux environment (which is normally a bad practice, but can help with testing).
 
 ```
 gamequeer build/tutorial_1/tutorial_1.gqgame
