@@ -7,23 +7,24 @@ Dependencies
 The following commands should be run inside the container, either in a terminal embedded in VS
 Code, invoked with ``make builder-run``, or your own solution to run it.
 
-If you elect not to use the container, then you must have the ``gqc`` module installed in your 
-Python environment. It must be invokable with the ``python -m gqc`` command. If a different 
-command is required to invoke gqc, you must set the ``GQC_CMD`` environment variable to that 
+If you elect not to use the container, then you must have the ``gqc`` module installed in your
+Python environment. It must be invokable with the ``python -m gqc`` command. If a different
+command is required to invoke gqc, you must set the ``GQC_CMD`` environment variable to that
 command.
 
 GameQueer workspaces
 --------------------
 
-A GameQueer workspace is a directory that contains all the assets and game source code required
-to build one or more GameQueer games. If your goal is to build multiple completely standalone
-games, you may want to set up multiple workspaces. However, the advantage of a single workspace
-is that you can share assets between games.
+A GameQueer workspace is a directory that contains one or more GameQueer games. Each game is
+**self-contained**: it lives in its own directory at the workspace root, named after the game,
+holding both its ``.gq`` source and its own ``assets/`` (this is the "game-as-directory"
+layout). There's no shared ``games/`` or top-level ``assets/`` directory to manage -- adding,
+removing, or moving a game is just adding, removing, or moving its directory.
 
 Setting up a workspace
 ----------------------
 
-To set up a new GameQueer game project, run the following command:
+To set up a new GameQueer workspace, run the following command:
 
 .. code-block:: bash
 
@@ -32,64 +33,103 @@ To set up a new GameQueer game project, run the following command:
 This will create a new directory at ``/path/to/your/workspace`` with the following structure:
 
 GameQueer workspace structure
------------------------------
+------------------------------
 
 .. code-block:: bash
 
     /path/to/your/workspace
-    ├── assets/
-    │   ├── animations
-    │   └── lightcues
     ├── build/
-    │   └── assets
-    │       ├── animations
-    │       └── lightcues
-    ├── games/
     ├── .gitignore
-    ├── Makefile
-    └── Makefile.local
+    └── Makefile
 
-The ``assets`` directory is where you'll put all your game assets. The ``assets/animations`` 
-directory is where you'll put all your animation files, which can be in any format that 
-ffmpeg can read. The ``assets/lightcues`` directory is where you'll put all your LED lighting 
-cue files. The ``games`` directory is where you'll put all your game source code. The ``build/``
-directory is used for build artifacts, including both intermediary files and the final game
-image. It's set to be ignored by the .gitignore file, and it can be cleaned up at any time
-to remove the build artifacts.
+That's it to start -- a fresh workspace has no ``games/`` or ``assets/`` directory at all,
+because there are no games in it yet. The ``build/`` directory is where build artifacts (both
+intermediary files and the final game images) land; it's ignored by the provided
+``.gitignore`` and safe to delete at any time to remove the build artifacts.
 
 The workspace directory is intended to be a git repository (or a subdirectory of one), so a
 ``.gitignore`` file is provided to ignore the ``build`` directory and other generated files.
 
-The Makefile provided can be used to build your games. It shouldn't need to change regularly,
-even when you add new games to the workspace. The ``Makefile.local`` file is a generated file
-that contains the paths to the assets and games directories, and should not be edited by hand.
+The generated ``Makefile`` discovers games **live**: it treats any top-level directory whose
+name matches a ``.gq`` file inside it (``<name>/<name>.gq``) as a game, using GNU Make's own
+``$(wildcard)``/``$(foreach)``/``$(eval)`` -- there's no generated ``Makefile.local`` fragment
+and no separate regeneration step to run when a game is added or removed. It shouldn't need to
+change as you add or remove games, and it's safe to edit by hand -- just avoid re-running
+``gqc init-dir --force``, which overwrites it back to the generated form.
+
+Adding a game to your workspace
+--------------------------------
+
+To scaffold a new game in the workspace, run:
+
+.. code-block:: bash
+
+    python -m gqc new mygame
+
+This creates ``mygame/mygame.gq`` (a starter ``game{}`` block plus a placeholder ``start``
+stage) along with ``mygame/assets/animations/`` and ``mygame/assets/lighting/``, under the
+current directory by default (pass ``-o /path/to/workspace`` to target a different one). Put
+your animation and lighting-cue source files under that game's own ``assets/`` -- see
+`Assets: Animations <https://github.com/duplico/gamequeer/wiki/Assets:-Animations>`_ and
+`Assets - Light cues <https://github.com/duplico/gamequeer/wiki/Assets-%E2%80%90-Light-cues>`_.
 
 Building your workspace
 -----------------------
 
-Whenever you add a new game source file in the ``games`` directory, you can update the
-``Makefile.local`` file by running the following command:
+From the workspace root, build every game with:
 
 .. code-block:: bash
 
-    make Makefile.local
+    make
 
-This will update the ``Makefile.local`` file with paths to your game source files, and is
-equivalent to running the command ``python -m gqc update-makefile-local .`` from the workspace
-directory. This will generate new make targets for all your games, and also update the
-``build`` directory structure based on the layout of your ``games`` and ``assets`` directories.
-
-After you have run ``make Makefile.local``, you can build your game using ``make``. For example,
-if your game source file is ``games/test.gq``, you can build it with the following command:
+This produces ``build/<name>/<name>.gqgame`` for every game the Makefile discovers, plus
+``map.txt`` (memory layout) and ``cmds.gqasm`` (disassembled bytecode) alongside it. To build
+just one game without the rest of the workspace, invoke ``gqc compile`` on it directly
+instead (the Makefile's per-game targets are keyed by absolute path internally, so a bare
+relative target like ``make build/mygame/mygame.gqgame`` won't resolve):
 
 .. code-block:: bash
 
-    make build/test.gqgame
+    python -m gqc compile mygame/mygame.gq -o build/mygame
 
-This will build the game and place the resulting game image in the ``build`` directory.
+The generated Makefile only tracks each game's entry ``.gq`` file, not its ``assets/``
+subtree -- if you're iterating on assets without touching the ``.gq`` source itself, run
+``make clean`` (or delete that game's ``build/<name>/`` directory) to force a rebuild.
 
-Alternatively, you can build all the games in the workspace with the following command:
+Hand-maintained Makefiles
+--------------------------
+
+If you'd rather hand-maintain your own workspace ``Makefile`` (for example, to add your own
+targets) instead of using the one ``gqc init-dir`` generates, you can still have it discover
+the game-as-directory layout without recomputing that logic yourself:
 
 .. code-block:: bash
 
-    make all
+    python -m gqc update-makefile-local /path/to/your/workspace
+
+This regenerates ``Makefile.local`` at the workspace root with one build rule per discovered
+``<name>/<name>.gq`` game, for your own ``Makefile`` to ``-include``. Re-run it whenever you
+add or remove a game. (The ``Makefile`` that ``gqc init-dir`` generates doesn't use this at
+all -- it computes the game list live in GNU Make itself, with no regeneration step needed.)
+
+Migrating an old flat-layout workspace
+---------------------------------------
+
+Older GameQueer workspaces used a **flat** layout: a shared top-level ``games/`` directory
+holding every game's ``.gq`` file, and a shared top-level ``assets/`` directory. That layout is
+no longer supported by ``gqc compile`` -- an asset-bearing flat game fails to compile, with a
+diagnostic telling you to migrate it. To convert a flat game onto the current
+game-as-directory layout:
+
+.. code-block:: bash
+
+    python -m gqc migrate mygame -w /path/to/your/workspace
+
+This moves ``games/mygame.gq`` to its own ``mygame/mygame.gq``, copying only the assets it
+actually references into ``mygame/assets/`` and rewriting their path literals to match --
+assets shared with other still-flat games are duplicated, not shared, since each migrated game
+is fully self-contained afterward. It's idempotent (migrating an already-migrated game is a
+no-op), and it verifies the migrated game compiles to a **byte-identical** ``.gqgame`` before
+committing anything -- on any mismatch, the original flat game is left completely untouched.
+Pass ``-n``/``--dry-run`` to preview the migration plan without touching anything, or omit
+``-w`` to default to the current directory.
