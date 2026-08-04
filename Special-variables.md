@@ -20,12 +20,18 @@ for `int` types, and they start with `GQS` for `str` types.
   will trigger **undefined** behavior. Don't do it.
 * `GQI_GAME_COLOR` - The integer color value of the cartridge (see explanation below). It's writable,
   but please don't write to it unless you have a very specific and interesting reason to do so.
-* `GQI_BGANIM_X`, `GQI_BGANIM_Y`, `GQI_FGANIM1_X`, `GQI_FGANIM1Y`, `GQI_FGANIM2_X`, `GQI_FGANIM2_Y` - The positions
+* `GQI_BGANIM_X`, `GQI_BGANIM_Y`, `GQI_FGANIM1_X`, `GQI_FGANIM1_Y`, `GQI_FGANIM2_X`, `GQI_FGANIM2_Y` - The positions
   of the background animation and two available foreground animations, respectively. X is the horizontal distance from
   the left of the screen, and Y is the horizontal distance from the top of the screen. All animation position values are 
   reset to 0 during stage transitions.
+* `GQI_FGMASK1_X`, `GQI_FGMASK1_Y`, `GQI_FGMASK2_X`, `GQI_FGMASK2_Y` - The positions of the two available foreground
+  masks (`play fgmask(1)` / `play fgmask(2)`), which pair with `GQI_FGANIM1_X/Y` / `GQI_FGANIM2_X/Y` respectively to
+  composite a masked sprite. Reset to 0 during stage transitions.
 * `GQI_LABEL1_X`, `GQI_LABEL1_Y`, ... `GQI_LABEL4_X`, `GQI_LABEL4_Y` - The positions of the corresponding labels, if set. Reset to 0 during stage transitions.
 * `GQI_LABEL_FLAGS` - A bitfield of configuration options for the labels. The least significant byte is for label 1 and the most significant byte is for label 4. Reset to 0 on stage transitions.
+* `GQI_FW_VERSION` (**read-only**) - the running firmware's version number, or `0`/undefined on the original 2024
+  fleet firmware. Don't read this directly — call the `fw_version()` operator instead, which handles detecting
+  whether the running firmware populates this variable at all. `gqc` refuses to compile a write to it.
 
 ### `GQI_GAME_COLOR` values
 
