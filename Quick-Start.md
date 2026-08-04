@@ -61,7 +61,7 @@ likely be pre-populated).
 
 ## Build and run an example game
 
-In the root project directory, you'll find an `examples` directory, which contains some sample games and assets. We'll look at the sample game called `tutorial_1.gq`, located at `examples/games/tutorial_1.gq`
+In the root project directory, you'll find an `examples` directory, which contains some sample games and assets. We'll look at the sample game called `tutorial_1.gq`, a self-contained game directory located at `examples/tutorial_1/tutorial_1.gq`.
 
 Let's try compiling that game. You can either use the Terminal in VS Code, or your own terminal emulator. Regardless, make sure you're inside the dev container. This will happen automatically after running "Reopen in Container" in VS Code. You can also run `make builder-run` from the root of the gamequeer repository to open a command line in the dev container.
 
@@ -69,11 +69,11 @@ Let's try compiling that game. You can either use the Terminal in VS Code, or yo
 # (inside the container)
 cd /workspaces/gamequeer/examples
 
-# Run EITHER this make command:
-make build/tutorial_1/tutorial_1.gqgame
+# Run EITHER this make command, which builds every example game (including tutorial_1):
+make
 
-# OR this python command (which is what make would run):
-python -m gqc compile games/tutorial_1.gq
+# OR this python command, which builds just tutorial_1 (this is what make runs under the hood):
+python -m gqc compile tutorial_1/tutorial_1.gq -o build/tutorial_1
 ```
 
 After the game is compiled, notice that it has placed some intermediate artifacts in the `examples/build` directory. `examples/build/assets` includes some cached intermediate forms of the animations. `examples/build/tutorial_1` contains two files: `map.txt`, which shows a detailed overview of the generated memory layout; and `tutorial_1.gqgame`, which is the binary image of the compiled game.
