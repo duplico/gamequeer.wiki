@@ -20,7 +20,11 @@ Creating games
 GameQueer games are written in a specialized language designed to lend itself well to
 modestly interactive games with a focus on visual and lighting effects. The language
 uses some C-like syntax, but is much simpler. Every game is a single file with a ``.gq``
-extension, and is placed in the ``games`` directory of your workspace.
+extension, and lives in its own self-contained directory at the root of your workspace:
+a game named ``foo`` is ``foo/foo.gq``, alongside its own ``foo/assets/animations/`` and
+``foo/assets/lighting/``. See `GameQueer workspaces
+<https://github.com/duplico/gamequeer/wiki/GameQueer-workspaces>`_ for the full workspace
+layout and tooling.
 
 A GameQueer game has several global definition sections, which are used to define
 global variables, animations, light cues, and menus. The game is then divided into
@@ -36,10 +40,11 @@ Parts of a game
 Game definition
 ^^^^^^^^^^^^^^^
 
-Every game must start with a ``game`` block, which contains basic information about the game.
-That information can be listed in any order, but it must include a numeric ``id``, a string
-``title``, a string ``author``, and the name of the starting stage. This section must be
-the first thing in the game file.
+Every game must have exactly one ``game`` block, which contains basic information about the
+game. That information can be listed in any order, but it must include a numeric ``id``, a
+string ``title``, a string ``author``, and the name of the starting stage. The ``game`` block
+itself may appear anywhere in the file -- it doesn't need to be first -- but a file with zero
+or more than one is a compile error.
 
 The ID is a unique identifier for the game, and is used to distinguish it from other games.
 Its definition here shows an example of *numeric assignment* in gq, using the ``=`` operator.
@@ -68,6 +73,42 @@ the ``:=`` operator for ``str``.
 
 The variable sections are optional. If you don't need any variables of a particular
 storage class, you may omit the section.
+
+Named constants and enums
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``const NAME = <int-expr>;`` and ``enum Name { A, B, C }`` are compile-time-only sugar for
+magic numbers -- every reference is substituted with a literal int at compile time, so they
+have no runtime cost and leave no trace of the name on the cart. Enum members are
+auto-numbered starting at 0 and referenced as ``Name.Member``:
+
+.. code-block:: text
+
+    const MAX_HP = 21;
+    enum Difficulty { Easy, Medium, Hard }   // auto-numbered 0, 1, 2
+
+    stage start {
+        event enter {
+            hp = MAX_HP;
+            if (difficulty == Difficulty.Hard) { hp = hp - 5; }
+        }
+    }
+
+Unlike variables, stages, and animations (which may be referenced before they're declared),
+a ``const`` or ``enum`` must be declared earlier in the file than any use of it.
+
+Cohort definitions
+^^^^^^^^^^^^^^^^^^^
+
+``cohort NAME = <lo>..<hi>;`` names an inclusive range of player (badge) IDs, for use with
+the badge-tracking operators below (``in_cohort``, ``count_seen``). Like ``const``/``enum``,
+a cohort must be declared before it's referenced, ``lo`` must be ``<= hi``, and both bounds
+must fall within ``0..319``:
+
+.. code-block:: text
+
+    cohort Staff = 1..50;
+    cohort Attendees = 51..319;
 
 Menu definitions
 ^^^^^^^^^^^^^^^^
@@ -187,10 +228,15 @@ Inside an event, the following commands are available:
 
 ``badge_set`` and ``badge_clear``
     These commands mark a game player (e.g. console) with the supplied integer expression parameter as either "badged"
-    or "not badged." The specific definition and purpose of badging a player may vary from game to game, but generally 
+    or "not badged." The specific definition and purpose of badging a player may vary from game to game, but generally
     it is intended to indicate that the player with that ID has either played the game, completed the game, or cleared
     some other threshold. Allowed values are from 0 to 319, inclusive. Values outside of that range will be silently
     ignored. For example, ``badge_set 100;`` will mark player number 100 as badged.
+
+``seen_self()``
+    Shorthand for the common "have I badged myself yet" idiom: marks the current player's own ID as badged, the first
+    time it's called. It desugars exactly to
+    ``if (badge_get(GQI_PLAYER_ID) == 0) { badge_set GQI_PLAYER_ID; }``.
 
 Operators
 ^^^^^^^^^
@@ -203,6 +249,53 @@ Special function operators:
     A special unary operator that returns whether the game player (e.g. console) with the supplied integer expression
     parameter is badged or not (See ``badge_set`` and ``badge_clear`` above). For example, ``seen = badge_get(100);``
     will set the integer variable `seen` to 1 if player 100 has been badged, and 0 if it has not.
+
+``badge_count()``
+    A nullary operator (parens mandatory, no arguments) that returns a popcount over the whole 320-slot badges-seen
+    bitfield -- how many distinct players have been badged. This is a ~9-op runtime loop, not an O(1) lookup, so
+    call it once (e.g. in a stage's ``enter`` event) and cache the result rather than re-evaluating it every tick.
+
+``have_met(<id>)``
+    A bare rename of ``badge_get(<id>)`` -- same O(1) lookup, same usage.
+
+``in_cohort(<NAME>, <id>)``
+    Returns 1 if ``id`` falls within the inclusive range declared by ``cohort NAME`` (see "Cohort definitions"
+    above), 0 otherwise. O(1) -- it's just a range comparison.
+
+``count_seen()`` / ``count_seen(<NAME>)``
+    The no-argument form is identical to ``badge_count()``. ``count_seen(NAME)`` is the same popcount, bounded to
+    just the range declared by ``cohort NAME``. Same cost profile as ``badge_count()`` -- cache the result rather
+    than re-evaluating it every tick.
+
+``random(<lo>, <hi>)``
+    Returns a pseudo-random int in the inclusive range ``[lo, hi]``, e.g. ``roll = random(1, 6);`` for a d6 roll.
+    The first ``random()`` call after a fresh cart boot is fully determined by the badge's ``GQI_PLAYER_ID`` and
+    repeats identically on every reboot of the same badge; only later calls within the same boot session diverge.
+    If a game needs its very first draw to vary from boot to boot (e.g. a shuffle that shouldn't replay identically
+    every time the same badge boots the cart), hand-roll real entropy instead -- see the "Randomness" section of
+    `gqc's authoring reference
+    <https://github.com/duplico/gamequeer/blob/default/gqc/docs/authoring-and-perf-carts.md>`_ for the recipe.
+
+``min(<a>, <b>)``, ``max(<a>, <b>)``, ``clamp(<x>, <lo>, <hi>)``, ``abs(<x>)``
+    Ordinary min/max/clamp (``clamp(x, lo, hi)`` is ``min(max(x, lo), hi)``)/absolute-value functions over int
+    expressions. Unlike ``random()``, these fold to a single compile-time literal when every argument is one.
+
+``fw_version()``
+    A nullary operator (parens mandatory) that returns ``0`` on the original 2024 fleet firmware, or the running
+    firmware's version number on firmware that defines it. Use it to gate content on a firmware capability instead
+    of assuming every badge in the field is running the same build:
+
+    .. code-block:: text
+
+        if (fw_version() == 0) {
+            // original 2024 firmware: don't rely on feature X
+        } else {
+            // firmware that defines GQI_FW_VERSION: feature X is available
+        }
+
+    Calling ``fw_version()`` anywhere in a game makes gqc splice a small, automatic firmware-detection probe in
+    ahead of the game's declared starting stage -- nothing to declare, no extra stage to author. A game that never
+    calls ``fw_version()`` gets none of this overhead.
 
 ``str(<int_expr>)``
     Cast an int expression to a str. Currently, this is *not* allowed in a complex expression. The only permitted use
