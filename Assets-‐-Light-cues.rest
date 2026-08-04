@@ -3,9 +3,11 @@ has five vertically-oriented RGB LEDs on either side, shining generally outwards
 each side are electrically paired; for example, whatever is displayed on the top LED on one side
 is also displayed on the top LED on the other side.
 
-Light cue files use the ``.gqcue`` extension and are placed in the ``assets/lighting`` directory of
-your workspace. The file hierarchy works the same as for animations: if a game refers to
-``foo.gqcue``, it will look for that file at ``assets/lighting/foo.gqcue``.
+Light cue files use the ``.gqcue`` extension and are placed in your game's own
+``<name>/assets/lighting`` directory (each game is self-contained at ``<name>/<name>.gq``
+alongside its own ``assets/``, not a shared directory across the workspace). The file
+hierarchy works the same as for animations: if the game ``foo/foo.gq`` refers to
+``foo.gqcue``, it will look for that file at ``foo/assets/lighting/foo.gqcue``.
 
 Lighting cue files have two sections: the color definition section, and the frame definition
 section. The color definition section is optional, and allows you to define custom colors by

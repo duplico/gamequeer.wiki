@@ -3,12 +3,15 @@ animation. Extensive testing has only been done with .mp4 files, but other forma
 work as well. The GameQueer compiler will automatically convert the video file into a format
 that can be displayed on the badge.
 
-Place the source video file in the `assets/animations` directory of your workspace. Games
-will reference animations by their filename, relative to that directory. For example, if
-you create `assets/animations/test.mp4`, you can import it in a game source file as
-`test.mp4`. If you create `assets/animations/subdir/test.mp4`, you can import it as
-`subdir/test.mp4`. Multiple games (and, in fact, multiple animations within a single game)
-can reference the same animation file.
+Place the source video file in your game's own `<name>/assets/animations` directory (each
+game is self-contained at `<name>/<name>.gq` alongside its own `assets/`, not a shared
+directory across the workspace). Games reference animations by their filename, relative to
+that directory. For example, if your game is `foo/foo.gq` and you create
+`foo/assets/animations/test.mp4`, you can import it in `foo.gq` as `test.mp4`. If you create
+`foo/assets/animations/subdir/test.mp4`, you can import it as `subdir/test.mp4`. Multiple
+animations within a single game can reference the same animation file; two different games
+each keep their own separate copy under their own `assets/`, even if the source content is
+identical.
 
 There are two options for source files. If the file has the extension `.bmp`, `.jpg`, or
 `.png`, then it will be treated as a single image displayed for a customizable duration.
